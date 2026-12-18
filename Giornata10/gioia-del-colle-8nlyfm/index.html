@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="color-scheme" content="light dark">
+<title>Video</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#15181d;--muted:#5d6570;--card:#fff;--line:#e2e5ea;--accent:#0b63ce;--accent-fg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#eceff3;--muted:#98a1ad;--card:#181c22;--line:#2a3038;--accent:#4c9aff;--accent-fg:#06121f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+ol{list-style:none;counter-reset:n;padding:0;margin:0;display:grid;gap:12px}
+li{counter-increment:n;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+li::before{content:counter(n);flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-weight:700;font-size:.95rem}
+.d{flex:1;min-width:0;overflow-wrap:anywhere}
+a.b{flex:none;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px}
+a.b:active{opacity:.8}
+form{display:grid;gap:12px;margin-top:24px}
+#pw{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);width:100%}
+label.sh{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.95rem}
+label.sh input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+button{font:inherit;font-weight:600;padding:12px 14px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-fg)}
+.err{color:#d13b3b;min-height:1.4em;margin:0}
+</style>
+</head>
+<body>
+<main id="app">
+<h1>Area riservata</h1>
+<p class="sub">Inserisci la password per vedere i video.</p>
+<form id="f">
+<input id="pw" type="password" autocomplete="current-password" placeholder="Password" required autofocus>
+<label class="sh"><input id="show" type="checkbox"> Mostra password</label>
+<button type="submit">Sblocca</button>
+<p class="err" id="err"></p>
+</form>
+</main>
+<script>
+const BLOB={"salt": "3wskOInZMp9TUWqbYuN28w==", "iv": "wCaRfPWBaVuT3U7s", "ct": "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", "iterations": 250000};
+const KEY="va:"+location.pathname;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dec(pw){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(BLOB.salt),iterations:BLOB.iterations,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(BLOB.iv)},key,b64(BLOB.ct));
+  return new TextDecoder().decode(pt);
+}
+async function unlock(pw,remember){
+  try{
+    const html=await dec(pw);
+    document.getElementById("app").innerHTML=html;
+    try{if(remember)localStorage.setItem(KEY,pw)}catch(e){}
+    return true;
+  }catch(e){return false}
+}
+document.getElementById("show").addEventListener("change",e=>{
+  document.getElementById("pw").type=e.target.checked?"text":"password";
+});
+document.getElementById("f").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const ok=await unlock(document.getElementById("pw").value,true);
+  if(!ok)document.getElementById("err").textContent="Password errata.";
+});
+(async()=>{
+  try{const s=localStorage.getItem(KEY);if(s&&!(await unlock(s,false)))localStorage.removeItem(KEY)}catch(e){}
+})();
+</script>
+</body>
+</html>
